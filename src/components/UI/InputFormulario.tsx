@@ -1,6 +1,18 @@
 import React from "react";
 
-const FormInput = ({
+interface FormInputProps {
+  inputLabel: string;
+  labelFor: string;
+  inputType: string;
+  inputId: string;
+  inputName: string;
+  placeholderText?: string;
+  ariaLabelName?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+const FormInput: React.FC<FormInputProps> = ({
   inputLabel,
   labelFor,
   inputType,
@@ -9,12 +21,14 @@ const FormInput = ({
   placeholderText,
   ariaLabelName,
   value,
+  onChange,
 }) => {
   return (
     <div className="font-general-regular mb-4">
       <label
         className="block text-lg text-dim-gray dark:text-primary-light mb-1"
-        htmlFor={labelFor}>
+        htmlFor={labelFor}
+      >
         {inputLabel}
       </label>
       <input
@@ -24,8 +38,8 @@ const FormInput = ({
         name={inputName}
         placeholder={placeholderText}
         aria-label={ariaLabelName}
-        required
         value={value}
+        onChange={onChange}
       />
     </div>
   );

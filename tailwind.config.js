@@ -1,7 +1,10 @@
-const withMT = require("@material-tailwind/react/utils/withMT");
-
-module.exports = withMT({
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -15,20 +18,24 @@ module.exports = withMT({
         "cool-black-800": "#10101a",
         "dim-gray-100": "#d0d0e2",
         "dim-gray": "#efeff5",
+        background: {
+          DEFAULT: "#0b0b0f",
+          card: "#12121a",
+          elevated: "#181824",
+        },
+        brand: {
+          50: "#eef2ff",
+          100: "#e0e7ff",
+          400: "#818cf8",
+          500: "#6366f1",
+          600: "#4f46e5",
+        },
       },
-    },
-    fontFamily: {
-      sans: ['"Roboto"', "system-ui", "sans-serif"],
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', '"Roboto"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
+      },
     },
   },
   plugins: [],
-});
-
-// /** @type {import('tailwindcss').Config} */
-// module.exports = {
-//   content: [],
-//   theme: {
-//     extend: {},
-//   },
-//   plugins: [],
-// }
+};
