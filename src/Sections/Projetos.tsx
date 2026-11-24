@@ -1,13 +1,13 @@
+import React from "react";
 import { ProjectsProvider } from "../context/ProjectsContext";
 import ProjectsGrid from "../components/projects/ProjectsGrid";
 
-const Projetos = () => {
+const Projetos: React.FC = () => {
   return (
     <ProjectsProvider>
-      <section id="Portfolio" className="container mx-auto lg:h-auto px-2">
+      <div className="w-full">
         <ProjectsGrid />
-        <div className="w-[7goit0%] md:w-[95%] border-b mx-auto border-cool-black-200"></div>
-      </section>
+      </div>
     </ProjectsProvider>
   );
 };
