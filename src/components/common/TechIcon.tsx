@@ -22,6 +22,7 @@ import {
   SiVitest,
   SiSwagger,
   SiQuarkus,
+  SiSpringboot,
   SiGit,
   SiVercel,
   SiSupabase,
@@ -64,6 +65,9 @@ export const getTechIcon = (name: string, size = 18): React.ReactNode => {
       return <FaJava size={size} className="text-[#f89820]" />;
     case "quarkus":
       return <SiQuarkus size={size} className="text-[#4695eb]" />;
+    case "spring boot":
+    case "springboot":
+      return <SiSpringboot size={size} className="text-[#6db33f]" />;
     case "postgresql":
       return <SiPostgresql size={size} className="text-[#336791]" />;
     case "mysql":

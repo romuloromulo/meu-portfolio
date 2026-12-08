@@ -35,6 +35,14 @@ export const habilidades: Skill[] = [
     context: "Framework Java nativo de altíssima eficiência e inicialização rápida.",
   },
   {
+    id: 25,
+    name: "Spring Boot",
+    category: "Backend & APIs",
+    iconKey: "spring boot",
+    highlight: false,
+    context: "Desenvolvimento de APIs REST e microsserviços no ecossistema Java.",
+  },
+  {
     id: 5,
     name: "Express",
     category: "Backend & APIs",
@@ -193,14 +201,6 @@ export const habilidades: Skill[] = [
     iconKey: "github",
     highlight: false,
     context: "Repositórios, CI/CD e colaboração ágil.",
-  },
-  {
-    id: 24,
-    name: "Vercel",
-    category: "DevOps & Ferramentas",
-    iconKey: "vercel",
-    highlight: false,
-    context: "Deploy contínuo e monitoramento de performance edge.",
   },
 ];
 

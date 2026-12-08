@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import NavbarC from "../components/Layout/Navbar";
 import Curriculo from "../assets/CV_ROMULO_VIANA_2026.pdf";
+import developerDark from "../images/developer-dark.svg";
 import {
   FileDown,
   Mail,
@@ -59,7 +60,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenCommandMenu }) => {
   return (
     <section id="Home" className="relative min-h-[92vh] flex flex-col justify-between pt-24 pb-12 px-4 overflow-hidden">
       {/* Background radial glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-gradient-to-b from-indigo-500/15 via-purple-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[550px] bg-gradient-to-b from-indigo-500/15 via-purple-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
 
       {/* Grid pattern overlay */}
       <div
@@ -68,98 +69,114 @@ const Header: React.FC<HeaderProps> = ({ onOpenCommandMenu }) => {
 
       <NavbarC onOpenCommandMenu={onOpenCommandMenu} />
 
-      <div className="container mx-auto max-w-5xl flex-1 flex flex-col justify-center items-center text-center mt-8">
-        {/* Live Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="text-xs font-mono font-medium text-emerald-300">
-            Atuando no Grupo Equatorial • Aberto a novos projetos
-          </span>
-        </div>
+      <div className="container mx-auto max-w-6xl flex-1 flex flex-col justify-center mt-6 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Coluna da Esquerda: Textos & Ações */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+            {/* Live Status Pill */}
+            {/* <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 backdrop-blur-md mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="text-xs font-mono font-medium text-emerald-300">
+                no Grupo Equatorial • Aberto a novos projetos
+              </span>
+            </div> */}
 
-        {/* Main Title & Value Proposition */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6">
-          Olá, eu sou{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-indigo-200">
-            Rômulo Viana
-          </span>
-        </h1>
+            {/* Título Principal */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+              Olá, eu sou{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-indigo-200">
+                Rômulo Viana
+              </span>
+            </h1>
 
-        <p className="text-lg sm:text-2xl text-cool-black-100 font-medium max-w-3xl mb-4 leading-relaxed font-mono">
-          Engenheiro de Software Full Stack
-        </p>
+            <p className="text-lg sm:text-xl text-cool-black-100 font-medium mb-4 leading-relaxed font-mono">
+              Engenheiro de Software Full Stack
+            </p>
 
-        <p className="text-sm sm:text-base text-cool-black-200 max-w-2xl mb-10 leading-relaxed">
-          Especializado em arquiteturas de alto desempenho, redução de latência crítica com Redis, APIs escaláveis em Node.js/TypeScript e Quarkus, e interfaces modernas com React e Next.js.
-        </p>
+            <p className="text-sm sm:text-base text-cool-black-200 max-w-xl mb-8 leading-relaxed">
+              Experiência no desenvolvimento de soluções que combinam desempenho, escalabilidade e manutenibilidade — atuando de ponta a ponta entre back-end, front-end e aplicações mobile.
+            </p>
 
-        {/* Action CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5 mb-12">
-          {/* Explorar Projetos */}
-          <HashLink
-            smooth
-            to="/#Portfolio"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5"
-          >
-            <Sparkles size={16} />
-            <span>Ver Projetos</span>
-            <ArrowDown size={14} />
-          </HashLink>
+            {/* Botões de Ação */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
+              <HashLink
+                smooth
+                to="/#Portfolio"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Sparkles size={16} />
+                <span>Ver Projetos</span>
+                <ArrowDown size={14} />
+              </HashLink>
 
-          {/* Copiar E-mail com feedback */}
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
-            title="Copiar endereço de e-mail"
-          >
-            {copied ? (
-              <>
-                <Check size={16} className="text-emerald-400" />
-                <span className="text-emerald-300 font-mono text-xs">E-mail copiado!</span>
-              </>
-            ) : (
-              <>
-                <Mail size={16} className="text-indigo-400" />
-                <span>Copiar E-mail</span>
-              </>
-            )}
-          </button>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
+                title="Copiar endereço de e-mail"
+              >
+                {copied ? (
+                  <>
+                    <Check size={16} className="text-emerald-400" />
+                    <span className="text-emerald-300 font-mono text-xs">E-mail copiado!</span>
+                  </>
+                ) : (
+                  <>
+                    <Mail size={16} className="text-indigo-400" />
+                    <span>Copiar E-mail</span>
+                  </>
+                )}
+              </button>
 
-          {/* Baixar Currículo */}
-          <a
-            href={Curriculo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-cool-black-100 hover:text-white text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
-          >
-            <FileDown size={16} />
-            <span>Currículo (PDF)</span>
-          </a>
-        </div>
+              <a
+                href={Curriculo}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-cool-black-100 hover:text-white text-sm font-semibold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <FileDown size={16} />
+                <span>Currículo</span>
+              </a>
+            </div>
 
-        {/* Social Links */}
-        <div className="flex items-center justify-center gap-3 mb-12">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-cool-black-100 hover:text-white transition-all hover:-translate-y-0.5"
-              aria-label={link.label}
-            >
-              {link.icon}
-            </a>
-          ))}
+            {/* Links Sociais */}
+            <div className="flex items-center gap-3">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-cool-black-100 hover:text-white transition-all hover:-translate-y-0.5"
+                  aria-label={link.label}
+                >
+                  {link.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Coluna da Direita: Ilustração integrada de forma harmônica */}
+          <div className="lg:col-span-5 flex justify-center items-center relative mt-4 lg:mt-0">
+            {/* Brilho ambiente sutil atrás da ilustração para integrar ao fundo escuro */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-indigo-500/15 blur-[90px]" />
+            </div>
+
+            <img
+              src={developerDark}
+              alt="Ilustração Desenvolvedor"
+              className="relative z-10 w-full max-w-[360px] lg:max-w-[420px] h-auto object-contain drop-shadow-[0_20px_45px_rgba(64,123,255,0.18)] transition-transform duration-500 hover:scale-[1.02]"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Proof Points Strip */}
-      <div className="container mx-auto max-w-4xl">
+      {/* Régua de Provas Técnicas */}
+      <div className="container mx-auto max-w-5xl">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-3 rounded-2xl border border-white/10 bg-[#12121a]/70 backdrop-blur-md">
           {highlights.map((item) => (
             <div key={item.label} className="text-center p-3 rounded-xl hover:bg-white/5 transition-colors">

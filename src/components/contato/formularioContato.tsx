@@ -14,10 +14,10 @@ const FormularioContato: React.FC = () => {
 
     emailjs
       .sendForm(
-        "service_8pwnevy",
-        "template_bueqi1d",
+        "service_dybxu8r",
+        "template_0rvy5bw",
         form.current,
-        "7nsUQEWBczrTywy5f"
+        "7EMmi44CwCxzprkO_"
       )
       .then(
         (result) => {
@@ -113,15 +113,14 @@ const FormularioContato: React.FC = () => {
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
-            status === "sending"
-              ? "bg-indigo-600/50 text-white cursor-not-allowed"
-              : status === "success"
+          className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${status === "sending"
+            ? "bg-indigo-600/50 text-white cursor-not-allowed"
+            : status === "success"
               ? "bg-emerald-600 text-white"
               : status === "error"
-              ? "bg-rose-600 text-white"
-              : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5"
-          }`}
+                ? "bg-rose-600 text-white"
+                : "bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 hover:-translate-y-0.5"
+            }`}
         >
           {status === "sending" && (
             <>

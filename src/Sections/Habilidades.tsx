@@ -51,19 +51,8 @@ const Habilidades: React.FC = () => {
           {filteredSkills.map((tecnologia) => (
             <div
               key={tecnologia.id}
-              className={`group relative flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-300 ${
-                tecnologia.highlight
-                  ? "border-indigo-500/30 bg-[#12121a]/90 hover:border-indigo-500/60 hover:shadow-lg hover:shadow-indigo-500/10"
-                  : "border-white/5 bg-[#12121a]/50 hover:border-white/20 hover:bg-[#12121a]"
-              }`}
+              className="group relative flex flex-col items-center justify-center p-4 rounded-xl border border-white/10 bg-[#12121a]/70 hover:border-indigo-500/40 hover:bg-[#12121a] hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300"
             >
-              {tecnologia.highlight && (
-                <span className="absolute top-2 right-2 flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-                </span>
-              )}
-
               <div className="mb-2 p-3 rounded-lg bg-white/5 group-hover:scale-110 group-hover:bg-white/10 transition-transform duration-300">
                 <TechIcon name={tecnologia.name} size={32} />
               </div>

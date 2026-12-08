@@ -1,154 +1,137 @@
 import React from "react";
-import {
-  Building2,
-  Zap,
-  ShieldCheck,
-  Bot,
-  GraduationCap,
-  MapPin,
-  Layers,
-  Sparkles,
-} from "lucide-react";
+import { Briefcase, GraduationCap, MapPin, ArrowRight } from "lucide-react";
+import { HashLink } from "react-router-hash-link";
 
 const Sobre: React.FC = () => {
   return (
     <section id="Sobre" className="container mx-auto px-4 py-20">
       <div className="max-w-5xl mx-auto">
         {/* Cabeçalho da Seção */}
-        <div className="text-center mb-12">
+        <div className="mb-10">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2 font-mono">
-            // sobre mim & trajetória
+            // sobre mim
           </h2>
-          <p className="text-sm md:text-base text-cool-black-100 max-w-xl mx-auto">
-            Combinando sólida base de engenharia de software com ferramentas modernas para entregar produtos escaláveis e de alta performance.
-          </p>
+          <div className="h-px w-full bg-white/10 mt-4" />
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1: Atuação Corporativa (2 colunas) */}
-          <div className="md:col-span-2 rounded-2xl border border-white/10 bg-[#12121a] p-6 sm:p-8 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-xs font-mono font-medium text-indigo-300">
-                  <Building2 size={13} />
-                  Atuação Corporativa
-                </span>
-                <span className="text-xs font-mono text-emerald-400 font-semibold">
-                  Ativo • EQTLab / Digisystem
-                </span>
-              </div>
+        {/* Layout Editorial em 2 Colunas */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Coluna Esquerda: Narrativa Natural (baseada no LinkedIn) */}
+          <div className="lg:col-span-7 space-y-5 text-sm sm:text-base text-cool-black-200 leading-relaxed">
+            <p>
+              Sou Engenheiro de Software Full Stack com experiência no
+              desenvolvimento de soluções que combinam desempenho,
+              escalabilidade e manutenibilidade. Atualmente atuo no
+              desenvolvimento de uma plataforma corporativa interna do{" "}
+              <span className="text-white font-medium">Grupo Equatorial</span>{" "}
+              (via EQTLab/Digisystem), onde contribuí para uma redução expressiva
+              de latência por meio de estratégias de cache com{" "}
+              <span className="text-white font-medium">Redis</span>, para a
+              evolução da cobertura de testes automatizados — reduzindo riscos de
+              regressão nas entregas — e na implementação de autenticação e
+              controle de acesso seguindo boas práticas de segurança.
+            </p>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                Plataforma Corporativa • Grupo Equatorial Energia
-              </h3>
-              <p className="text-xs sm:text-sm text-cool-black-200 leading-relaxed mb-6">
-                Atuação no desenvolvimento e sustentação de sistemas de missão crítica para um dos maiores conglomerados do setor elétrico brasileiro, com foco em estabilidade, conformidade e tempo de resposta.
-              </p>
+            <p>
+              Atuo tanto no back-end quanto no front-end. No back-end, trabalho
+              com <span className="text-white font-medium">Node.js, TypeScript e Express</span>{" "}
+              na construção de APIs e arquiteturas BFF, além de microsserviços em{" "}
+              <span className="text-white font-medium">Java com Spring Boot e Quarkus</span>,
+              otimização de consultas SQL e integrações entre sistemas. No
+              front-end, trabalho principalmente com{" "}
+              <span className="text-white font-medium">React e Next.js</span>,
+              desenvolvendo interfaces performáticas, componentes reutilizáveis e
+              integrações eficientes com APIs, além de possuir experiência em
+              desenvolvimento mobile com{" "}
+              <span className="text-white font-medium">React Native</span>.
+            </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/5">
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                  <div className="flex items-center gap-2 text-indigo-400 mb-1">
-                    <Zap size={16} />
-                    <span className="text-xs font-bold text-white">Cache & Latência</span>
-                  </div>
-                  <p className="text-[11px] text-cool-black-200 leading-snug">
-                    Redução drástica do tempo de resposta de APIs com Redis e otimização SQL.
+            <p>
+              Minha experiência inclui bancos de dados relacionais e não
+              relacionais (PostgreSQL, MySQL e MongoDB), Redis, testes
+              automatizados (Jest e Vitest), documentação de APIs
+              (Swagger/OpenAPI), Docker e metodologias ágeis (Scrum). Utilizo
+              ferramentas de desenvolvimento assistido por IA, como Claude Code,
+              ChatGPT, Cursor e Codex, integradas ao meu fluxo de trabalho para
+              aumentar a produtividade e acelerar entregas sem abrir mão da
+              qualidade do código.
+            </p>
+          </div>
+
+          {/* Coluna Direita: Resumo Objetivo */}
+          <aside className="lg:col-span-5 rounded-2xl border border-white/10 bg-[#12121a]/80 p-6 sm:p-7 space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-white/5 text-indigo-400 mt-0.5">
+                  <Briefcase size={16} />
+                </div>
+                <div>
+                  <span className="block text-[11px] font-mono uppercase tracking-wider text-cool-black-200">
+                    Atuação Atual
+                  </span>
+                  <p className="text-sm font-semibold text-white">
+                    Grupo Equatorial (via EQTLab/Digisystem)
+                  </p>
+                  <p className="text-xs text-cool-black-200 mt-0.5">
+                    Engenheiro de Software Full Stack
                   </p>
                 </div>
+              </div>
 
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                  <div className="flex items-center gap-2 text-emerald-400 mb-1">
-                    <ShieldCheck size={16} />
-                    <span className="text-xs font-bold text-white">Confiabilidade</span>
-                  </div>
-                  <p className="text-[11px] text-cool-black-200 leading-snug">
-                    Suites de testes automatizados com Vitest e Jest aumentando a segurança de deploys.
+              <div className="h-px bg-white/5" />
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-white/5 text-indigo-400 mt-0.5">
+                  <GraduationCap size={16} />
+                </div>
+                <div>
+                  <span className="block text-[11px] font-mono uppercase tracking-wider text-cool-black-200">
+                    Formação
+                  </span>
+                  <p className="text-sm font-semibold text-white">
+                    Análise e Desenvolvimento de Sistemas
+                  </p>
+                  <p className="text-xs text-cool-black-200 mt-0.5">
+                    Centro Universitário UNDB
                   </p>
                 </div>
+              </div>
 
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5">
-                  <div className="flex items-center gap-2 text-purple-400 mb-1">
-                    <Layers size={16} />
-                    <span className="text-xs font-bold text-white">BFF & Java</span>
-                  </div>
-                  <p className="text-[11px] text-cool-black-200 leading-snug">
-                    Arquiteturas BFF em Node/TypeScript conectadas a microsserviços em Java (Quarkus).
+              <div className="h-px bg-white/5" />
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-white/5 text-indigo-400 mt-0.5">
+                  <MapPin size={16} />
+                </div>
+                <div>
+                  <span className="block text-[11px] font-mono uppercase tracking-wider text-cool-black-200">
+                    Localização
+                  </span>
+                  <p className="text-sm font-semibold text-white">
+                    São Luís, Maranhão
+                  </p>
+                  <p className="text-xs text-cool-black-200 mt-0.5">
+                    Disponível para atuação remota ou híbrida
                   </p>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Card 2: Metodologia & IA (1 coluna) */}
-          <div className="rounded-2xl border border-white/10 bg-[#12121a] p-6 sm:p-8 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-md border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 text-xs font-mono font-medium text-purple-300 mb-4">
-                <Bot size={13} />
-                Engenharia Aumentada
-              </div>
-
-              <h3 className="text-lg font-bold text-white mb-2">
-                IA & Métodos Ágeis
-              </h3>
-              <p className="text-xs sm:text-sm text-cool-black-200 leading-relaxed mb-4">
-                Uso pragmático de ferramentas de IA (Claude Code, GitHub Copilot, Cursor) perfeitamente integradas ao fluxo Scrum para acelerar entregas sem abrir mão de cobertura de código e design patterns sólidos.
-              </p>
+            {/* Fechamento natural igual ao LinkedIn */}
+            <div className="pt-4 border-t border-white/10">
+              <HashLink
+                smooth
+                to="/#Contato"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors group"
+              >
+                <span>Vamos conversar?</span>
+                <ArrowRight
+                  size={15}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
+              </HashLink>
             </div>
-
-            <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 mt-4">
-              <span className="text-[11px] font-mono text-purple-300">
-                ✦ Foco: Produtividade máxima com código limpo e sustentável.
-              </span>
-            </div>
-          </div>
-
-          {/* Card 3: Formação & Base (1 coluna) */}
-          <div className="rounded-2xl border border-white/10 bg-[#12121a] p-6 sm:p-8 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-mono font-medium text-amber-300 mb-4">
-                <GraduationCap size={13} />
-                Formação & Base
-              </div>
-
-              <h3 className="text-lg font-bold text-white mb-2">
-                Graduação em ADS
-              </h3>
-              <p className="text-xs sm:text-sm text-cool-black-200 leading-relaxed mb-4">
-                Formado em <strong className="text-white">Análise e Desenvolvimento de Sistemas</strong> pelo Centro Universitário UNDB, com ênfase em arquitetura de software, bancos de dados e engenharia de requisitos.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs text-cool-black-100 pt-3 border-t border-white/5">
-              <MapPin size={14} className="text-indigo-400" />
-              <span>São Luís, MA • Remoto / Híbrido</span>
-            </div>
-          </div>
-
-          {/* Card 4: Front-end & Experiência (2 colunas) */}
-          <div className="md:col-span-2 rounded-2xl border border-white/10 bg-[#12121a] p-6 sm:p-8 flex flex-col justify-between hover:border-indigo-500/30 transition-all duration-300">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-mono font-medium text-emerald-300 mb-4">
-                <Sparkles size={13} />
-                Front-end & Mobile
-              </div>
-
-              <h3 className="text-xl font-bold text-white mb-2">
-                Interfaces Modernas & Acabamento Refinado
-              </h3>
-              <p className="text-xs sm:text-sm text-cool-black-200 leading-relaxed mb-4">
-                Além do back-end robusto, dedico atenção minuciosa à experiência do usuário: tipografia, acessibilidade, micro-interações fluidas e desempenho com React, Next.js e Tailwind CSS. Experiência também na criação de apps móveis com React Native e projetos sob encomenda para festivais culturais de grande porte.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-3 border-t border-white/5">
-              {["Next.js App Router", "React 18+", "Tailwind CSS", "React Native", "UI/UX & Responsividade"].map((tag) => (
-                <span key={tag} className="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-cool-black-100 border border-white/5">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
